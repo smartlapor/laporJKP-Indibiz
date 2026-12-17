@@ -6,8 +6,8 @@
 <title>Laporan Gangguan Indibiz Jakarta Pusat</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; --bg: #fff5f5; --kartu: #fff; --teks: #1b1f2a; --redup: #5d6373;
-          --garis: #d9dce4; --merah: #d3121f; --hijau: #17934a; }
+  :root { color-scheme: light dark; --bg: #f1f6fd; --kartu: #fff; --teks: #1b1f2a; --redup: #5d6373;
+          --garis: #d9dce4; --merah: #0b5fb8; --hijau: #17934a; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #12141b; --kartu: #1d202b; --teks: #f4f5f8; --redup: #b4b9c8; --garis: #3a3f4f; }
   }
@@ -16,19 +16,19 @@
   body { margin: 0; background: var(--bg); color: var(--teks); font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
   header { text-align: center; color: #fff; padding: 32px 20px 72px; border-radius: 0 0 32px 32px;
     background: repeating-radial-gradient(circle at 50% 90px, transparent 0 69px, rgba(255,255,255,.09) 70px 72px),
-                linear-gradient(160deg, #e01b2b, #8f0a15); }
+                linear-gradient(165deg, #040d4d 0%, #06306f 50%, #0a5fa8 100%); }
   .logo { display: block; width: 260px; max-width: 80%; height: auto; margin: 0 auto 20px; padding: 12px; background: #fff; border-radius: 18px; }
   h1 { max-width: 440px; margin: 0 auto; font-size: 26px; font-weight: 800; line-height: 1.25; }
   header p { margin: 10px 0 0; opacity: .92; }
   main { max-width: 480px; margin: -44px auto 0; padding: 0 16px 150px; }
   main.hal1 { padding-bottom: 40px; }
-  .kartu { margin-bottom: 14px; padding: 18px; background: var(--kartu); border-radius: 20px; box-shadow: 0 8px 24px rgba(125,7,20,.14); }
+  .kartu { margin-bottom: 14px; padding: 18px; background: var(--kartu); border-radius: 20px; box-shadow: 0 8px 24px rgba(8,40,110,.16); }
   h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
   label.f { display: block; margin-bottom: 14px; font-weight: 800; font-size: 14px; }
   label.f .ket { display: block; font-weight: 500; color: var(--redup); font-size: 13px; }
   input[type=text], input[type=tel], textarea { width: 100%; margin-top: 6px; padding: 13px 14px; color: var(--teks);
     background: transparent; border: 1.5px solid var(--garis); border-radius: 12px; font: 500 16px "Plus Jakarta Sans", system-ui, sans-serif; }
-  input:focus, textarea:focus { outline: 3px solid rgba(211,18,31,.25); border-color: var(--merah); }
+  input:focus, textarea:focus { outline: 3px solid rgba(11,95,184,.25); border-color: var(--merah); }
   textarea { min-height: 92px; resize: vertical; }
   .err { display: none; margin-top: 4px; color: #d3302f; font-size: 13px; font-weight: 500; }
   .salah .err { display: block; }
@@ -38,9 +38,9 @@
   .chip input { position: absolute; opacity: 0; }
   .chip span { display: block; padding: 12px; text-align: center; border: 1.5px solid var(--garis); border-radius: 12px; font-weight: 800; cursor: pointer; }
   .chip input:checked + span { background: var(--merah); border-color: var(--merah); color: #fff; }
-  .chip input:focus-visible + span { outline: 3px solid rgba(211,18,31,.35); }
+  .chip input:focus-visible + span { outline: 3px solid rgba(11,95,184,.35); }
   .tombol2 { width: 100%; padding: 16px; border: 0; border-radius: 999px; color: #fff; cursor: pointer;
-    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+    background: linear-gradient(90deg, #0a7fd0, #0b3f99); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
   #infoLokasi { margin: 12px 0 0; font-size: 14px; }
   #infoLokasi.gagal { color: #d3302f; font-weight: 800; }
   #okLokasi { margin: 0 0 14px; color: var(--hijau); font-size: 14px; font-weight: 800; text-align: center; }
@@ -50,19 +50,19 @@
   #pesan { margin: 0 0 8px; color: #d3302f; font-size: 14px; font-weight: 800; }
   #pesan:empty { display: none; }
   #kirim { width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 999px; color: #fff; cursor: pointer;
-    background: linear-gradient(90deg, #e3182a, #a50b1a); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+    background: linear-gradient(90deg, #0a7fd0, #0b3f99); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
   #kirim:disabled { opacity: .6; }
   .tutup { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 40px;
-    background: rgba(125,7,20,.95); color: #fff; text-align: center; }
+    background: rgba(4,20,70,.95); color: #fff; text-align: center; }
   .pin { position: relative; font-size: 56px; }
   .pin i { position: absolute; inset: -20px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
   #sukses { display: none; max-width: 480px; margin: -44px auto 0; padding: 0 16px 40px; text-align: center; }
   #sukses .kartu { padding: 28px 20px; }
   .centang { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--hijau); color: #fff;
     font-size: 48px; display: grid; place-items: center; }
-  #sukses h2 { margin: 0 0 14px; color: #b3121f; font-size: 22px; }
+  #sukses h2 { margin: 0 0 14px; color: #0b3f99; font-size: 22px; }
   #sukses h3 { margin: 0 0 16px; color: #0b3a66; font-size: 17px; line-height: 1.45; }
-  @media (prefers-color-scheme: dark) { #sukses h2 { color: #ff8a8f; } #sukses h3 { color: #8fc2f5; } }
+  @media (prefers-color-scheme: dark) { #sukses h2 { color: #8fc2f5; } #sukses h3 { color: #8fc2f5; } }
   .tiket { display: inline-block; margin: 4px 0 14px; padding: 8px 14px; border: 1.5px dashed var(--garis); border-radius: 10px; font-weight: 800; }
   footer { margin-top: 18px; color: var(--redup); font-size: 13px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -83,7 +83,7 @@
 </head>
 <body>
 <header>
-  <img class="logo" src="logo.png" alt="Logo Laporan Indibiz" onerror="this.style.display='none'">
+  <img class="logo" src="logo-indibiz.png" alt="Logo Laporan Indibiz" onerror="this.style.display='none'">
   <h1>Laporan Gangguan Indibiz Jakarta Pusat</h1>
   <p id="subjudul">Kirim lokasi Anda dulu untuk mulai membuat laporan.</p>
 </header>
