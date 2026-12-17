@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laporan Gangguan Pelanggan Indibiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --teks: #14213d; --redup: #55617a; --biru: #0a5fb0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #fff; font: 500 16px/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
+    background: radial-gradient(ellipse at 90% 0%, rgba(150,190,185,.95) 0, transparent 50%),
+                radial-gradient(ellipse at 10% 100%, #00a0e3 0, transparent 55%),
+                linear-gradient(160deg, #040a38 0%, #0a4a86 100%) fixed; }
+  header { text-align: center; padding: 32px 20px 20px;
+    background: repeating-radial-gradient(circle at 50% 110px, transparent 0 69px, rgba(255,255,255,.1) 70px 72px); }
+  .logo { display: block; max-width: 230px; max-height: 90px; margin: 0 auto 22px; padding: 12px 16px;
+    background: #fff; border-radius: 18px; box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+  .logo.kosong { display: none; }
+  h1 { max-width: 420px; margin: 0 auto; font-size: 28px; font-weight: 800; line-height: 1.25; }
+  header p { margin: 12px 0 0; opacity: .92; }
+  main { max-width: 440px; margin: 0 auto; padding: 8px 16px 160px; }
+  .langkah { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; padding: 16px; color: var(--teks);
+    background: #fff; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+  .ikon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+    font-size: 26px; background: rgba(10,95,176,.12); }
+  b { display: block; font-weight: 800; }
+  .ket { color: var(--redup); font-size: 14px; }
+  small { display: block; text-align: center; opacity: .88; }
+  .bawah { position: fixed; inset: auto 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: #fff; box-shadow: 0 -8px 24px rgba(0,0,0,.25); text-align: center; }
+  button { width: 100%; max-width: 420px; padding: 18px; border: 0; border-radius: 999px; cursor: pointer; color: #fff;
+    background: linear-gradient(90deg, #0a7bc4, #0a4a9e); font: 800 18px "Plus Jakarta Sans", system-ui, sans-serif; }
+  #status:not(:empty) { margin: 0 0 10px; color: #b3261e; }
+  .radar { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 48px;
+    background: rgba(4,10,56,.95); }
+  .radar[hidden] { display: none; }
+  .pin { position: relative; font-size: 56px; }
+  .pin i { position: absolute; inset: -20px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    header { animation: turun .7s ease-out both; }
+    .logo { animation: muncul .6s .3s both, melayang 3s 1s ease-in-out infinite; }
+    h1, header p { animation: naik .6s .5s both; }
+    .langkah { animation: naik .6s both; }
+    .langkah:nth-child(2) { animation-delay: .15s; }
+    .langkah:nth-child(3) { animation-delay: .3s; }
+    .pin i { animation: ping 2s ease-out infinite; }
+    .pin i + i { animation-delay: 1s; }
+  }
+  @keyframes turun { from { transform: translateY(-40px); opacity: 0; } }
+  @keyframes muncul { from { transform: scale(.6); opacity: 0; } }
+  @keyframes melayang { 50% { transform: translateY(-8px); } }
+  @keyframes naik { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo-indibiz.png" alt="Indibiz" onerror="this.classList.add('kosong')">
+  <h1>Laporan Gangguan Pelanggan Indibiz</h1>
+  <p>Ada gangguan layanan? Laporkan di sini.</p>
+</header>
+<main>
+  <div class="langkah"><div class="ikon">📍</div><div><b>Berada di lokasi</b><span class="ket">Pastikan Anda di tempat gangguan.</span></div></div>
+  <div class="langkah"><div class="ikon">👆</div><div><b>Izinkan lokasi</b><span class="ket">Tekan tombol lapor, lalu pilih “Izinkan”.</span></div></div>
+  <div class="langkah"><div class="ikon">📝</div><div><b>Isi dan kirim</b><span class="ket">Lengkapi formulir, lalu tekan “Kirim”.</span></div></div>
+  <small>Data dan lokasi Anda digunakan untuk menangani laporan ini.</small>
+</main>
+<div class="bawah">
+  <p id="status" role="status"></p>
+  <button id="tombol">Lapor Gangguan Sekarang</button>
+</div>
+<div class="radar" id="radar" hidden><div class="pin"><i></i><i></i>📍</div><b>Mencari lokasi Anda…</b></div>
+<script>
+  // Tempel link form terisi otomatis (Latitude -6.111111, Longitude 106.222222)
+  const PREFILL_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd9uzs7lTciB2muFfuILLZkpSYyPMm0IHLYLifHAIN51YDQsQ/viewform?usp=pp_url&entry.1685618458=-6.111111&entry.1852695730=106.222222";
+
+  const tombol = document.getElementById("tombol");
+  const status = document.getElementById("status");
+  const radar = document.getElementById("radar");
+
+  function selesai(pesan) {
+    radar.hidden = true;
+    tombol.disabled = false;
+    status.textContent = pesan;
+  }
+  window.onpageshow = () => selesai("");
+
+  tombol.onclick = () => {
+    if (!PREFILL_URL) return selesai("Link form belum dipasang oleh admin.");
+    if (!navigator.geolocation) return selesai("Browser tidak mendukung lokasi. Buka dengan Chrome atau Safari.");
+    tombol.disabled = true;
+    radar.hidden = false;
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        location.href = PREFILL_URL
+          .replace("-6.111111", p.coords.latitude.toFixed(6))
+          .replace("106.222222", p.coords.longitude.toFixed(6));
+      },
+      (e) => selesai(e.code === 1
+        ? "Izin lokasi ditolak. Aktifkan di pengaturan browser, lalu coba lagi."
+        : "Lokasi belum ditemukan. Nyalakan GPS, lalu coba lagi."),
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  };
+</script>
+</body>
+</html>
+
+
+
