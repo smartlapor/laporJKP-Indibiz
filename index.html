@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -83,7 +83,7 @@
 </head>
 <body>
 <header>
-  <img class="logo" src="logo.png" alt="Logo Laporan Indibiz" onerror="this.style.display='none'">
+  <img class="logo" src="logo-indibiz.png" alt="Logo Laporan Indibiz" onerror="this.style.display='none'">
   <h1>Laporan Gangguan Indibiz Jakarta Pusat</h1>
   <p id="subjudul">Kirim lokasi Anda dulu untuk mulai membuat laporan.</p>
 </header>
@@ -91,8 +91,8 @@
 <main id="isi" class="hal1">
   <!-- HALAMAN 1: kirim lokasi -->
   <section class="kartu" id="halaman1">
-    <h2>📍 Kirim lokasi</h2>
-    <p style="margin:0 0 14px;color:var(--redup);font-size:14px">Pastikan Anda berada di lokasi gangguan, lalu tekan tombol dan pilih “Izinkan”. Form laporan akan terbuka setelah lokasi terkirim.</p>
+    <h2>ðŸ“ Kirim lokasi</h2>
+    <p style="margin:0 0 14px;color:var(--redup);font-size:14px">Pastikan Anda berada di lokasi gangguan, lalu tekan tombol dan pilih â€œIzinkanâ€. Form laporan akan terbuka setelah lokasi terkirim.</p>
     <button type="button" class="tombol2" id="btnLokasi">Kirim lokasi</button>
     <p id="infoLokasi" role="status"></p>
   </section>
@@ -103,11 +103,11 @@
     <p id="okLokasi" role="status"></p>
 
     <section class="kartu">
-      <h2>👤 1. Data pelanggan</h2>
+      <h2>ðŸ‘¤ 1. Data pelanggan</h2>
       <label class="f" id="b-id">No. Indibiz / Voice / SID
         <span class="ket">Isi nomor Indibiz, nomor Voice, atau SID layanan yang terganggu.</span>
         <input type="text" id="id" autocomplete="off" autocapitalize="characters" maxlength="30">
-        <span class="err">Isi nomor atau SID dengan benar (5–30 huruf/angka).</span>
+        <span class="err">Isi nomor atau SID dengan benar (5â€“30 huruf/angka).</span>
       </label>
       <label class="f" id="b-nama">Nama Customer
         <input type="text" id="nama" autocomplete="name" maxlength="80">
@@ -126,7 +126,7 @@
     </section>
 
     <section class="kartu">
-      <h2>🛠️ 2. Gangguan</h2>
+      <h2>ðŸ› ï¸ 2. Gangguan</h2>
       <div class="f" id="b-layanan">
         <b>Layanan Terganggu</b>
         <div class="pilihan">
@@ -151,7 +151,7 @@
 
 <section id="sukses" aria-live="polite">
   <div class="kartu">
-    <div class="centang" aria-hidden="true">✓</div>
+    <div class="centang" aria-hidden="true">âœ“</div>
     <h2>KELUHAN ANDA TELAH TERSIMPAN !!</h2>
     <div class="tiket">Nomor laporan: <span id="noTiket">-</span></div>
     <h3>LAPORAN ANDA TELAH KAMI TERIMA DAN AKAN KAMI TERUSKAN KE REKAN AKSES</h3>
@@ -165,7 +165,7 @@
   <p id="pesan" role="alert"></p>
   <button type="button" id="kirim">Kirim Laporan</button>
 </div>
-<div class="tutup" id="radar" hidden><div class="pin"><i></i><i></i>📍</div><b id="teksTutup">Mencari lokasi Anda…</b></div>
+<div class="tutup" id="radar" hidden><div class="pin"><i></i><i></i>ðŸ“</div><b id="teksTutup">Mencari lokasi Andaâ€¦</b></div>
 
 <script>
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbwjHZD9xWyu2q0KwnOCiTLPHdf8PJvWYjbNskzLoT1mhRUKSN4bwrsZS51OMFVQfFE/exec";
@@ -184,14 +184,14 @@
     $("bawah").hidden = false;
     $("isi").classList.remove("hal1");
     $("subjudul").textContent = "Isi data di bawah. Petugas kami akan menghubungi Anda.";
-    $("okLokasi").textContent = "✓ Lokasi terkirim (akurasi ± " + akurasi + " m)";
+    $("okLokasi").textContent = "âœ“ Lokasi terkirim (akurasi Â± " + akurasi + " m)";
     window.scrollTo(0, 0);
   }
 
   $("btnLokasi").onclick = () => {
     if (!navigator.geolocation) return infoLokasi("Browser tidak mendukung lokasi. Buka dengan Chrome atau Safari.", "gagal");
     infoLokasi("");
-    tutup(true, "Mencari lokasi Anda…");
+    tutup(true, "Mencari lokasi Andaâ€¦");
     navigator.geolocation.getCurrentPosition(
       (p) => {
         lokasi = { lat: p.coords.latitude, lng: p.coords.longitude };
@@ -240,7 +240,7 @@
       lat: Number(lokasi.lat.toFixed(6)), lng: Number(lokasi.lng.toFixed(6))
     };
 
-    tombol.disabled = true; tombol.textContent = "Mengirim…"; tutup(true, "Mengirim laporan…");
+    tombol.disabled = true; tombol.textContent = "Mengirimâ€¦"; tutup(true, "Mengirim laporanâ€¦");
     const batas = new AbortController(), timer = setTimeout(() => batas.abort(), 30000);
     try {
       // text/plain agar browser tidak meminta pra-pemeriksaan (Apps Script tidak mendukungnya)
@@ -268,3 +268,4 @@
 </script>
 </body>
 </html>
+
