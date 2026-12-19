@@ -348,6 +348,40 @@
   pasang();
 })();
 </script>
+<!-- warna pesan sukses -->
+<style>
+.pesan-tunggu{color:#d3121f!important;font-weight:800!important;font-size:1.06em!important;letter-spacing:.02em!important}
+.pesan-terimakasih{color:#17934a!important;font-weight:700!important;letter-spacing:.04em!important}
+.pesan-kredit{color:#5d6373!important;font-size:13.5px!important;font-weight:600!important;letter-spacing:.03em!important}
+@media (prefers-color-scheme: dark){
+  .pesan-tunggu{color:#ff6b6b!important}
+  .pesan-terimakasih{color:#4ade80!important}
+  .pesan-kredit{color:#b4b9c8!important}
+}
+</style>
+<script>
+(function () {
+  var PETA = [
+    [/^mohon menunggu petugas kami menghubungi anda$/i, 'pesan-tunggu'],
+    [/^-+\s*terima kasih\s*-+$/i, 'pesan-terimakasih'],
+    [/^@agustegar2026$/i, 'pesan-kredit']
+  ];
+  function tandai() {
+    var semua = document.querySelectorAll('body *');
+    for (var i = 0; i < semua.length; i++) {
+      var el = semua[i];
+      if (/^(SCRIPT|STYLE)$/i.test(el.tagName)) continue;
+      var t = el.textContent.replace(/\s+/g, ' ').trim();
+      for (var k = 0; k < PETA.length; k++) {
+        if (PETA[k][0].test(t)) el.classList.add(PETA[k][1]);
+      }
+    }
+  }
+  tandai();
+  document.addEventListener('DOMContentLoaded', tandai);
+  new MutationObserver(tandai).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
 
